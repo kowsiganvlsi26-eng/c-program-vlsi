@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+struct Student
+{
+    int roll;
+    char name[50];
+    float marks[5];
+    float total;
+};
+
+int main()
+{
+    struct Student s[100];
+    int n, i, j, max = 0;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 100)
+        return 1;
+
+    for(i = 0; i < n; i++)
+    {
+        s[i].total = 0;
+
+        printf("Enter roll and name: ");
+        scanf("%d %49s", &s[i].roll, s[i].name);
+
+        printf("Enter five marks: ");
+
+        for(j = 0; j < 5; j++)
+        {
+            scanf("%f", &s[i].marks[j]);
+            s[i].total += s[i].marks[j];
+        }
+
+        if(s[i].total > s[max].total || i == 0)
+            max = i;
+    }
+
+    printf("Highest Scorer: %s\n", s[max].name);
+    printf("Total Marks = %.2f", s[max].total);
+
+    return 0;
+}
