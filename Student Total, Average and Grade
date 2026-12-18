@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+struct Student
+{
+    int roll;
+    char name[50];
+    float marks[5];
+};
+
+int main()
+{
+    struct Student s;
+    int i;
+    float total = 0, avg;
+    char grade;
+
+    printf("Enter roll and name: ");
+    scanf("%d %49s", &s.roll, s.name);
+
+    printf("Enter five subject marks: ");
+
+    for(i = 0; i < 5; i++)
+    {
+        scanf("%f", &s.marks[i]);
+        total += s.marks[i];
+    }
+
+    avg = total / 5;
+
+    if(avg >= 90)
+        grade = 'A';
+    else if(avg >= 75)
+        grade = 'B';
+    else if(avg >= 60)
+        grade = 'C';
+    else if(avg >= 50)
+        grade = 'D';
+    else
+        grade = 'F';
+
+    printf("Total = %.2f\n", total);
+    printf("Average = %.2f\n", avg);
+    printf("Grade = %c", grade);
+
+    return 0;
+}
