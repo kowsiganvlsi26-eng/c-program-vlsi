@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+struct Employee
+{
+    int id;
+    char name[50];
+    float basic;
+};
+
+int main()
+{
+    struct Employee e;
+    float hra, da, gross;
+
+    printf("Enter employee ID: ");
+    scanf("%d", &e.id);
+
+    printf("Enter employee name: ");
+    scanf("%49s", e.name);
+
+    printf("Enter basic salary: ");
+    scanf("%f", &e.basic);
+
+    printf("Enter HRA and DA: ");
+    scanf("%f%f", &hra, &da);
+
+    gross = e.basic + hra + da;
+
+    printf("Employee Name = %s\n", e.name);
+    printf("Gross Salary = %.2f", gross);
+
+    return 0;
+}
